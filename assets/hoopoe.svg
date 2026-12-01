@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="هدهد">
+  <!-- هُدهُد: الراوي في لعبة أبطال صغار (الوضع العادي). يتجه إلى اليسار، أي باتجاه القراءة العربية. -->
+  <defs>
+    <clipPath id="hn-featherClip" clipPathUnits="userSpaceOnUse">
+      <path d="M0 0 C-8 -10 -9 -30 -4.5 -45 C-2.5 -51 2.5 -51 4.5 -45 C9 -30 8 -10 0 0 Z"/>
+    </clipPath>
+    <g id="hn-feather">
+      <path d="M0 0 C-8 -10 -9 -30 -4.5 -45 C-2.5 -51 2.5 -51 4.5 -45 C9 -30 8 -10 0 0 Z" fill="#F7913D"/>
+      <g clip-path="url(#hn-featherClip)">
+        <rect x="-10" y="-40" width="20" height="7" fill="#FFF6E8"/>
+        <rect x="-10" y="-56" width="20" height="16" fill="#2B2D42"/>
+      </g>
+    </g>
+    <clipPath id="hn-wingClip">
+      <path d="M96 102 C118 92 148 100 162 130 C152 142 128 148 110 142 C100 130 95 116 96 102 Z"/>
+    </clipPath>
+  </defs>
+
+  <ellipse cx="100" cy="190" rx="46" ry="6.5" fill="#1E2A4A" opacity=".12"/>
+
+  <g transform="translate(10 22) scale(0.9)">
+    <!-- الذيل -->
+    <path d="M138 132 L182 150 C187 152 186 160 180 159 L132 148 Z" fill="#2B2D42" stroke="#2B2D42" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M161.5 142.5 L158 153.5" stroke="#FFF6E8" stroke-width="6"/>
+
+    <!-- الساقان -->
+    <g fill="none" stroke="#D9823B" stroke-width="5" stroke-linecap="round">
+      <path d="M94 156 L92 180"/><path d="M112 156 L114 180"/>
+      <path d="M84 182 Q92 177 99 182"/><path d="M107 182 Q114 177 121 182"/>
+    </g>
+
+    <!-- الجسم -->
+    <path d="M60 112 C60 82 82 66 106 68 C136 70 156 94 152 124 C149 148 128 164 102 164 C78 164 60 142 60 112 Z" fill="#F4A259"/>
+    <path d="M66 118 C66 100 78 94 92 96 C108 98 116 116 112 136 C109 152 98 160 88 158 C74 156 66 138 66 118 Z" fill="#FCD9A8" opacity=".9"/>
+
+    <!-- الجناح المخطط -->
+    <path d="M96 102 C118 92 148 100 162 130 C152 142 128 148 110 142 C100 130 95 116 96 102 Z" fill="#2B2D42"/>
+    <g clip-path="url(#hn-wingClip)" fill="none" stroke="#FFF6E8" stroke-width="7" stroke-linecap="round">
+      <path d="M112 94 C120 108 122 124 118 146"/>
+      <path d="M130 94 C138 110 140 126 136 150"/>
+      <path d="M148 102 C154 116 156 128 154 146"/>
+    </g>
+
+    <!-- تاج الريش -->
+    <use href="#hn-feather" transform="translate(66 52) rotate(-42) scale(0.85)"/>
+    <use href="#hn-feather" transform="translate(110 64) rotate(66) scale(0.8)"/>
+    <use href="#hn-feather" transform="translate(74 46) rotate(-24) scale(1)"/>
+    <use href="#hn-feather" transform="translate(106 56) rotate(48) scale(0.95)"/>
+    <use href="#hn-feather" transform="translate(83 44) rotate(-6) scale(1.12)"/>
+    <use href="#hn-feather" transform="translate(100 49) rotate(30) scale(1.08)"/>
+    <use href="#hn-feather" transform="translate(92 45) rotate(12) scale(1.15)"/>
+
+    <!-- المنقار (خلف الرأس) -->
+    <path d="M50 76 C38 77 26 82 15 91 C13 93 14.5 95.5 17 94.5 C28 89 39 86 51 86 Z" fill="#3B3F5C" stroke="#3B3F5C" stroke-width="1.5" stroke-linejoin="round"/>
+
+    <!-- الرأس -->
+    <circle cx="78" cy="72" r="34" fill="#F4A259"/>
+    <ellipse cx="66" cy="52" rx="10" ry="5" transform="rotate(-25 66 52)" fill="#fff" opacity=".28"/>
+
+    <!-- العين -->
+    <circle cx="68" cy="70" r="11.5" fill="#fff"/>
+    <circle cx="65" cy="71" r="7.5" fill="#1E2A4A"/>
+    <circle cx="62.3" cy="68" r="2.7" fill="#fff"/>
+    <circle cx="67.5" cy="74.5" r="1.2" fill="#fff"/>
+
+    <!-- الخد -->
+    <ellipse cx="87" cy="87" rx="7.5" ry="4.5" fill="#F07C7C" opacity=".5"/>
+  </g>
+</svg>
