@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+  <!-- إطار محراب زخرفي لاسم البطل. بلا نص: الاسم يُكتب فوقه بـ HTML (.hero-frame).
+       مساحة الاسم الآمنة تقريبًا: x من 60 إلى 340، و y من 110 إلى 215. -->
+  <defs>
+    <path id="f-s8" d="M10 0 L7.07 2.93 L7.07 7.07 L2.93 7.07 L0 10 L-2.93 7.07 L-7.07 7.07 L-7.07 2.93 L-10 0 L-7.07 -2.93 L-7.07 -7.07 L-2.93 -7.07 L0 -10 L2.93 -7.07 L7.07 -7.07 L7.07 -2.93 Z"/>
+  </defs>
+
+  <!-- ظل خفيف -->
+  <path d="M24 256 V124 C24 74 84 44 144 34 C174 29 194 18 204 8 C214 18 234 29 264 34 C324 44 384 74 384 124 V256 Z" fill="#1E2A4A" opacity=".08"/>
+
+  <!-- القوس الخارجي -->
+  <path d="M20 250 V120 C20 70 80 40 140 30 C170 25 190 14 200 4 C210 14 230 25 260 30 C320 40 380 70 380 120 V250 Z"
+        fill="#FFF8EC" stroke="#E0A93B" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- شريط فيروزي داخلي -->
+  <path d="M36 238 V122 C36 82 90 56 146 46 C172 41 190 32 200 22 C210 32 228 41 254 46 C310 56 364 82 364 122 V238 Z"
+        fill="none" stroke="#1FA3A0" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- نقاط ذهبية على الشريط الداخلي -->
+  <path d="M46 228 V124 C46 90 96 66 148 56 C172 51 189 43 200 34 C211 43 228 51 252 56 C304 66 354 90 354 124 V228 Z"
+        fill="none" stroke="#E0A93B" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 11"/>
+
+  <!-- نجمة القمة -->
+  <use href="#f-s8" transform="translate(200 72) scale(1.5)" fill="#F2B33D" stroke="#D18F14" stroke-width="1" stroke-linejoin="round"/>
+  <circle cx="200" cy="72" r="4.5" fill="#1FA3A0"/>
+  <!-- زخارف جانبية صغيرة -->
+  <use href="#f-s8" transform="translate(150 86) scale(.6)" fill="#1FA3A0" opacity=".75"/>
+  <use href="#f-s8" transform="translate(250 86) scale(.6)" fill="#1FA3A0" opacity=".75"/>
+
+  <!-- العتبة السفلية -->
+  <rect x="12" y="236" width="376" height="18" rx="9" fill="#1FA3A0"/>
+  <rect x="12" y="236" width="376" height="18" rx="9" fill="none" stroke="#13807E" stroke-width="2"/>
+  <g fill="#FFF8EC">
+    <use href="#f-s8" transform="translate(40 245) scale(.55)"/>
+    <use href="#f-s8" transform="translate(200 245) scale(.55)"/>
+    <use href="#f-s8" transform="translate(360 245) scale(.55)"/>
+    <circle cx="120" cy="245" r="2.5"/><circle cx="280" cy="245" r="2.5"/>
+  </g>
+
+  <!-- نجمتا الركنين -->
+  <use href="#f-s8" transform="translate(20 120) scale(1.3)" fill="#F2B33D" stroke="#D18F14" stroke-width="1"/>
+  <use href="#f-s8" transform="translate(380 120) scale(1.3)" fill="#F2B33D" stroke="#D18F14" stroke-width="1"/>
+</svg>
