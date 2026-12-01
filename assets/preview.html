@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>أبطال صغار: معاينة الهوية البصرية</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <style>
+    /* تنسيق خاص بصفحة المعاينة فقط */
+    .wrap { max-width: 980px; margin: 0 auto; padding: var(--sp-5) var(--sp-4) var(--sp-7); }
+    section { margin-block-end: var(--sp-6); }
+    .head { display: flex; align-items: center; gap: var(--sp-4); margin-block-end: var(--sp-6); }
+    .head img { width: 88px; height: 88px; border-radius: 22px; box-shadow: var(--shadow-md); }
+    .head h1 { margin: 0; font-size: var(--fs-2xl); }
+    .head p { margin: 0; color: var(--ink-soft); font-size: var(--fs-sm); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: center; }
+    .grid { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+    .tile { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); padding: var(--sp-4) var(--sp-2); text-align: center; }
+    .tile code { font-size: .85rem; color: var(--ink-soft); direction: ltr; }
+    .hoopoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--sp-4); }
+    .hoopoes .card { text-align: center; }
+    .hoopoes img { width: 100%; max-width: 240px; height: auto; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-3); }
+    .sw { border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-sm); background: var(--white); }
+    .sw b { display: block; height: 72px; }
+    .sw span { display: block; padding: var(--sp-2) var(--sp-3); font-size: .9rem; line-height: 1.5; }
+    .sw code { direction: ltr; display: inline-block; color: var(--ink-soft); }
+    .narrator { display: flex; align-items: flex-end; gap: var(--sp-3); }
+    .narrator .hoopoe { width: 110px; flex: none; }
+    .narrator .bubble { flex: 1; margin: 0; }
+    .frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--sp-5); align-items: end; }
+    .night-box { border-radius: var(--r-lg); padding: var(--sp-5); }
+    .pattern-box { height: 160px; border-radius: var(--r-lg); background: var(--sand) url("pattern.svg") 0 0 / 80px 80px; box-shadow: inset 0 0 0 2px var(--sand-2); }
+    .pattern-box.dark { background-color: var(--turquoise); }
+    .note { font-size: var(--fs-sm); color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <img src="app-icon.svg" alt="أيقونة التطبيق">
+    <div>
+      <h1>أبطال صغار</h1>
+      <p>معاينة الهوية البصرية: الراوي، والأيقونات، والألوان، والأزرار، والإطار</p>
+    </div>
+  </header>
+
+  <!-- الراوي -->
+  <section>
+    <h2>الراوي: هُدهُد</h2>
+    <div class="hoopoes">
+      <div class="card"><img src="hoopoe.svg" alt="هدهد"><p class="chip">عادي: hoopoe.svg</p></div>
+      <div class="card"><img src="hoopoe-happy.svg" alt="هدهد فرحان"><p class="chip chip-gold">فرِح: hoopoe-happy.svg</p></div>
+      <div class="card"><img src="app-icon.svg" alt="أيقونة التطبيق" style="border-radius:24%"><p class="chip chip-palm">أيقونة التطبيق: app-icon.svg</p></div>
+    </div>
+  </section>
+
+  <!-- فقاعة الراوي -->
+  <section>
+    <h2>الهدهد يتكلم</h2>
+    <div class="narrator">
+      <div class="hoopoe"><img src="hoopoe.svg" alt=""></div>
+      <div class="bubble card"><p style="margin:0">السلام عليكم يا بطل! أنا هُدهُد، وسأحكي لك اليوم قصة ولد ذكي جدًا. هل أنت مستعد؟</p></div>
+    </div>
+  </section>
+
+  <!-- إطار اسم البطل -->
+  <section>
+    <h2>إطار اسم البطل</h2>
+    <div class="frames">
+      <div class="hero-frame"><span class="hero-name">عبد الله بن عمر</span></div>
+      <div class="hero-frame"><span class="hero-name">عائشة</span></div>
+      <div class="hero-frame hero-frame-sm"><span class="hero-name">عمرو بن سلمة</span></div>
+    </div>
+    <p class="note">الإطار بلا نص؛ الاسم نص HTML حقيقي فوقه (يُقرأ بقارئ الشاشة ويُترجم بسهولة).</p>
+  </section>
+
+  <!-- الأيقونات -->
+  <section>
+    <h2>الأيقونات</h2>
+    <div class="grid" id="icons"></div>
+    <p class="note">اللون الأول من <code>color</code>، والثاني من <code>--accent</code>. الألوان هنا من كلاسات <code>.ic-*</code>.</p>
+  </section>
+
+  <!-- مشهد ليلي -->
+  <section>
+    <h2>مشهد ليلي</h2>
+    <div class="night night-box card">
+      <div class="row">
+        <svg class="icon icon-lg" style="color:var(--gold-light)"><use href="#i-crescent"/></svg>
+        <svg class="icon icon-lg" style="color:var(--gold)"><use href="#i-star"/></svg>
+        <svg class="icon icon-lg ic-gold"><use href="#i-lantern"/></svg>
+        <svg class="icon icon-lg" style="color:var(--turquoise-light)"><use href="#i-mosque"/></svg>
+        <svg class="icon icon-lg" style="color:#E9C98F;--accent:var(--hoopoe-dark)"><use href="#i-tent"/></svg>
+      </div>
+      <p style="margin-block-end:0">في ليلة هادئة، كان الصغار يجلسون حول الفانوس...</p>
+    </div>
+  </section>
+
+  <!-- الأزرار -->
+  <section>
+    <h2>الأزرار (الارتفاع الأدنى 56px)</h2>
+    <div class="row">
+      <button class="btn btn-primary"><svg class="icon icon-sm"><use href="#i-book"/></svg><span>ابدأ القصة</span></button>
+      <button class="btn btn-accent"><svg class="icon icon-sm"><use href="#i-star"/></svg><span>نجومي</span></button>
+      <button class="btn btn-success">أحسنت! التالي</button>
+      <button class="btn">زر عادي</button>
+      <button class="btn btn-ghost">رجوع</button>
+      <button class="btn-icon" aria-label="الرئيسية"><svg class="icon"><use href="#i-home"/></svg></button>
+      <button class="btn-icon" aria-label="الصوت"><svg class="icon"><use href="#i-soundOn"/></svg></button>
+      <button class="btn-icon" aria-label="كتم"><svg class="icon"><use href="#i-soundOff"/></svg></button>
+      <button class="btn-icon" aria-label="رجوع"><svg class="icon"><use href="#i-back"/></svg></button>
+    </div>
+    <h3 style="margin-top:var(--sp-5)">خيارات سؤال</h3>
+    <div style="display:grid;gap:var(--sp-3);max-width:520px">
+      <button class="btn btn-block is-correct">قال: هي النخلة</button>
+      <button class="btn btn-block is-wrong">سكت ولم يتكلم</button>
+      <button class="btn btn-block">سأل صديقه</button>
+    </div>
+    <div style="margin-top:var(--sp-4)"><button class="btn btn-primary btn-lg">العب الآن</button></div>
+  </section>
+
+  <!-- الشارات والبطاقات -->
+  <section>
+    <h2>الشارات والبطاقات</h2>
+    <div class="row" style="margin-block-end:var(--sp-4)">
+      <span class="chip">الذكاء والأدب</span>
+      <span class="chip chip-gold"><svg class="icon icon-sm"><use href="#i-star"/></svg> 3 نجوم</span>
+      <span class="chip chip-palm">صحيح البخاري</span>
+      <span class="chip chip-night">قصة البنات</span>
+      <button class="chip"><svg class="icon icon-sm"><use href="#i-speak"/></svg> اقرأ لي</button>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+      <div class="card card-tap tile"><svg class="icon icon-xl ic-palm"><use href="#i-palm"/></svg><b>لغز النخلة</b><span class="chip">الذكاء والأدب</span></div>
+      <div class="card card-tap tile"><svg class="icon icon-xl ic-turquoise"><use href="#i-mosque"/></svg><b>الإمام الصغير</b><span class="chip">حب العلم</span></div>
+      <div class="card card-tap tile"><svg class="icon icon-xl ic-hoopoe"><use href="#i-winged-horse"/></svg><b>فرس بجناحين</b><span class="chip">سرعة البديهة</span></div>
+    </div>
+  </section>
+
+  <!-- الألوان -->
+  <section>
+    <h2>لوحة الألوان</h2>
+    <div class="swatches" id="swatches"></div>
+  </section>
+
+  <!-- النقش -->
+  <section>
+    <h2>النقش (pattern.svg)</h2>
+    <div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)">
+      <div class="pattern-box"></div>
+      <div class="pattern-box dark"></div>
+    </div>
+  </section>
+
+</div>
+
+<script src="icons.js"></script>
+<script>
+  (function () {
+    var colors = ["ic-palm", "ic-turquoise", "ic-hoopoe", "ic-night", "ic-gold", "ic-rose"];
+    var preferred = { palm: "ic-palm", mosque: "ic-turquoise", heart: "ic-rose", star: "ic-gold", sun: "ic-gold",
+      crescent: "ic-night", hoopoe: "ic-hoopoe", camel: "ic-hoopoe", tent: "ic-hoopoe", book: "ic-turquoise",
+      house: "ic-turquoise", scroll: "ic-night", lantern: "ic-night", horse: "ic-night", "winged-horse": "ic-night",
+      doll: "ic-rose", group: "ic-turquoise", question: "ic-turquoise" };
+    var box = document.getElementById("icons");
+    (window.LH_ICON_NAMES || []).forEach(function (name, i) {
+      var tile = document.createElement("div");
+      tile.className = "card tile";
+      tile.innerHTML = '<svg class="icon icon-lg ' + (preferred[name] || colors[i % colors.length]) +
+        '" aria-hidden="true"><use href="#i-' + name + '"/></svg><code>' + name + '</code>';
+      box.appendChild(tile);
+    });
+
+    var sw = [
+      ["--sand", "رملي (الخلفية)"], ["--sand-2", "رملي 2"], ["--sand-3", "رملي 3 (الحدود)"], ["--paper", "ورقي (البطاقات)"],
+      ["--turquoise", "فيروزي (أساسي)"], ["--turquoise-dark", "فيروزي داكن"], ["--turquoise-light", "فيروزي فاتح"],
+      ["--gold", "ذهبي (النجوم)"], ["--gold-dark", "ذهبي داكن"], ["--gold-light", "ذهبي فاتح"],
+      ["--palm", "أخضر نخلي (صح)"], ["--palm-dark", "نخلي داكن"], ["--palm-light", "نخلي فاتح"],
+      ["--night", "كحلي الليل"], ["--night-2", "كحلي 2"],
+      ["--hoopoe", "برتقالي الهدهد"], ["--hoopoe-dark", "برتقالي داكن (حاول)"], ["--rose", "وردي"],
+      ["--ink", "حبر (النص)"], ["--ink-soft", "حبر خفيف"]
+    ];
+    var cs = getComputedStyle(document.documentElement);
+    var out = document.getElementById("swatches");
+    sw.forEach(function (s) {
+      var v = cs.getPropertyValue(s[0]).trim();
+      var d = document.createElement("div");
+      d.className = "sw";
+      d.innerHTML = '<b style="background:var(' + s[0] + ')"></b><span>' + s[1] + '<br><code>' + s[0] + ' ' + v + '</code></span>';
+      out.appendChild(d);
+    });
+  })();
+</script>
+</body>
+</html>
