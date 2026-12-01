@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>أبطال صغار</title>
+  <meta name="description" content="أبطال صغار: قصص وألعاب للأطفال عن أبطال صغار في التاريخ الإسلامي">
+  <meta name="theme-color" content="#1FA3A0">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/app-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="أبطال صغار">
+  <!-- app.css أولًا (تخطيط وقيم احتياطية)، ثم theme.css من المصمم ليغلب في الشكل -->
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+  <header class="topbar">
+    <button type="button" class="icon-btn" id="btn-home" aria-label="الرئيسية" hidden></button>
+    <h1 class="app-title" id="app-title">أبطال صغار</h1>
+    <button type="button" class="icon-btn" id="btn-mute" aria-label="كتم الصوت" aria-pressed="false"></button>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <noscript><p class="noscript">هذه اللعبة تحتاج إلى تفعيل JavaScript في المتصفح.</p></noscript>
+
+  <!-- البيانات: قصص الكاتب أولًا، ثم العينة التجريبية (لا تعمل إلا إذا لم تُعرَّف القصص) -->
+  <script src="data/stories.ar.js"></script>
+  <script src="data/sample.ar.js"></script>
+  <!-- الأيقونات كـ JavaScript (من المصمم) حتى تظهر الرسوم حتى عند الفتح من الملف مباشرة -->
+  <script src="assets/icons.js"></script>
+  <!-- الكود -->
+  <script src="js/i18n.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
