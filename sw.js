@@ -1,7 +1,7 @@
 /* عامل الخدمة: يخزّن ملفات اللعبة لتعمل بلا إنترنت.
    مهم: عند تعديل أي ملف أو إضافة قصة، زِد رقم الإصدار VERSION بواحد
    حتى تصل النسخة الجديدة إلى أجهزة الأطفال. */
-var VERSION = "v2";
+var VERSION = "v3";
 var CACHE = "little-heroes-" + VERSION;
 
 var FILES = [
@@ -52,24 +52,27 @@ self.addEventListener("activate", function (event) {
   );
 });
 
-/* الذاكرة أولًا، ثم الشبكة */
+/* الذاكرة أولًا، ثم الشبكة. نبحث في كاشنا الخاص فقط،
+   ونترك كل ما تحت runner/ (لعبة العدّاء الصغير) لعامل خدمتها وللشبكة. */
 self.addEventListener("fetch", function (event) {
   var req = event.request;
   if (req.method !== "GET") return;
-  if (new URL(req.url).origin !== self.location.origin) return;
+  var url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  var runnerPath = new URL("runner/", self.registration.scope).pathname;
+  if (url.pathname.indexOf(runnerPath) === 0) return;
 
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
-        if (res && res.ok && res.type === "basic") {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
-        }
-        return res;
-      }).catch(function () {
-        if (req.mode === "navigate") return caches.match("index.html");
-        return new Response("", { status: 504 });
+    caches.open(CACHE).then(function (cache) {
+      return cache.match(req, { ignoreSearch: true }).then(function (hit) {
+        if (hit) return hit;
+        return fetch(req).then(function (res) {
+          if (res && res.ok && res.type === "basic") cache.put(req, res.clone());
+          return res;
+        }).catch(function () {
+          if (req.mode === "navigate") return cache.match("index.html");
+          return new Response("", { status: 504 });
+        });
       });
     })
   );
