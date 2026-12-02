@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2B2D5C">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>العدّاء الصغير</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" aria-label="العدّاء الصغير"></canvas>
+    <!-- عنصر مخفي تُقرأ منه المنطقة الآمنة لتُزاح بها العدادات المرسومة -->
+    <div id="safe-probe" aria-hidden="true"></div>
+
+    <!-- أزرار أثناء اللعب -->
+    <div id="hud" class="hidden">
+      <button class="round" id="btn-pause" aria-label="إيقاف مؤقت"></button>
+      <button class="round" id="btn-mute" aria-label="الصوت"></button>
+    </div>
+
+    <!-- شاشة البداية: الاسم، والشخصية، وزر العب. بلا نصوص شرح -->
+    <section id="scr-start" class="screen">
+      <h1 class="title">العدّاء الصغير</h1>
+      <canvas id="preview" width="240" height="240"></canvas>
+      <div id="badge-start" class="badge-chip hidden">شارة: خير رجّالتنا</div>
+      <div class="picker">
+        <div class="row" id="pick-gender"></div>
+        <div class="row" id="pick-color"></div>
+        <div class="row" id="pick-hat"></div>
+      </div>
+      <button class="btn play" id="btn-play">العب</button>
+    </section>
+
+    <!-- الخريطة: من المدينة إلى ذي قرد -->
+    <section id="scr-map" class="screen hidden">
+      <div class="topbar">
+        <button class="round" id="btn-map-back" aria-label="الشخصية"></button>
+        <div class="bank"><i></i><span id="bank-dates">٠</span></div>
+        <button class="round" id="btn-book" aria-label="دفتر الآرام"></button>
+      </div>
+      <div id="map"></div>
+    </section>
+
+    <!-- دفتر الآرام -->
+    <section id="scr-book" class="screen hidden scrollable">
+      <div class="topbar">
+        <button class="round" id="btn-book-back" aria-label="رجوع"></button>
+        <h2 class="title" style="font-size:40px;margin:0">دفتر الآرام</h2>
+        <span style="width:60px"></span>
+      </div>
+      <div class="book" id="book"></div>
+    </section>
+
+    <!-- الفوز: النجوم ثم بطاقة القصة -->
+    <section id="scr-win" class="screen hidden">
+      <div class="bigstars" id="win-stars"></div>
+      <div id="win-card">
+        <div class="card">
+          <div class="txt" id="win-text"></div>
+          <div class="src" id="win-src"></div>
+        </div>
+        <div style="text-align:center;margin-top:10px"><span id="win-badge" class="badge-chip hidden">شارة إنجاز: خير رجّالتنا</span></div>
+      </div>
+      <div class="winbtns">
+        <button class="btn alt" id="btn-again"></button>
+        <button class="btn" id="btn-next"></button>
+      </div>
+    </section>
+
+    <!-- الإيقاف المؤقت -->
+    <section id="scr-pause" class="screen hidden">
+      <button class="btn" id="btn-resume"></button>
+      <button class="btn alt" id="btn-restart"></button>
+      <button class="btn alt" id="btn-tomap"></button>
+      <div class="toggles">
+        <button class="round" id="btn-snd" aria-label="الصوت"></button>
+        <button class="round" id="btn-vib" aria-label="الاهتزاز"></button>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
